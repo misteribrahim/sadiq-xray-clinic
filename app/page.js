@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Logo from '../components/Logo';
 import ServiceCard from '../components/ServiceCard';
 import MapBlock from '../components/MapBlock';
-import { clinic, services, faqs, mapLink } from '../lib/data';
+import { clinic, services, faqs, mapLink, guides, areas } from '../lib/data';
 
 const ld = {
   '@context': 'https://schema.org',
@@ -74,6 +74,16 @@ export default function Home() {
       <section className="faq">
         <h2>Frequently asked questions</h2>
         {faqs.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+      </section>
+
+      <section className="faq">
+        <h2>X-ray guides and areas we serve</h2>
+        <p>Learn how to prepare for your X-ray, check prices, and find us from nearby areas:</p>
+        <div className="chips">
+          <Link href="/xray-price/">X-ray prices</Link>
+          {guides.map((g) => <Link key={g.slug} href={`/guides/${g.slug}/`}>{g.title}</Link>)}
+          {areas.map((a) => <Link key={a.slug} href={`/areas/${a.slug}/`}>X-ray near {a.name}</Link>)}
+        </div>
       </section>
 
       <section className="contact" id="contact">
