@@ -94,7 +94,7 @@ export default function Home() {
           <a className="btn o" href={`https://wa.me/${clinic.whatsapp}`}>WhatsApp</a>
         </div>
       </section>
-      <footer>© {new Date().getFullYear()} {clinic.name} · {clinic.doctor} · <Link href="/location/">Location</Link></footer>
+      <footer>© {new Date().getFullYear()} {clinic.name} · {clinic.doctor} · <Link href="/location/">Location</Link> · <a href="https://www.evernesty.online/" target="_blank" rel="noopener">Free Online Tools</a></footer>
     </>
   );
 }
